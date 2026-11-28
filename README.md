@@ -27,6 +27,8 @@ If the bubble says **Paused** before you have spoken, look in the message box at
 
 The phone version is a small Android app called **Black Bubble Reader**. It works with the official ChatGPT app. You talk, it puts your words in the empty message box and presses Send, and when the reply is finished it presses ChatGPT's own **Read aloud** button. It uses Android's accessibility access to do that, so please read **Access and privacy** in [android/README.md](android/README.md) before you install it.
 
+**What it needs.** Android 13 or newer. On Android 12 or older the phone refuses the file with “There was a problem parsing the package.” That message means the phone is too old for this build. It does not mean your download is damaged. We are looking at whether an Android 12 build is possible.
+
 **What has been tried.** One phone: a Samsung Galaxy S26 Ultra on One UI 9, in English. On the day of release, build 0.3.35 was installed on that phone from nothing and made two short calls, each one spoken question with the reply read aloud, in a chat that already had history. Later the same day it held one back-and-forth of about ten turns, with a switch from the small bubble to the full screen partway through. That is everything this build has done so far. Nothing has been tried on other phones, other makers' versions of Android, or other languages.
 
 **Getting it.** Download `Black-Bubble-Reader-0.3.35.apk` from the [Releases page](https://github.com/sinxsarah/black-bubble/releases) on your phone. The source is in the [`android`](android) folder, and `android/README.md` explains how to rebuild the same file yourself.
