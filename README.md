@@ -1,6 +1,6 @@
 # Black Bubble
 
-Black Bubble reads replies aloud in the ChatGPT conversation you already use. You can speak your next question when the bubble says **Listening**. It works in an open browser tab. You use your usual ChatGPT account and choose the voice that reads the answer.
+Black Bubble reads replies aloud in the ChatGPT conversation you already use. You can speak your next question when the bubble says **Listening**. It works in an open browser tab, and there is a version for Samsung phones further down this page. You use your usual ChatGPT account and choose the voice that reads the answer.
 
 Black Bubble is an independent project. It isn’t made, approved or supported by OpenAI, ElevenLabs or Fish Audio.
 
@@ -23,9 +23,47 @@ To install, click the green **Code** button on this page and choose **Download Z
 
 If the bubble says **Paused** before you have spoken, look in the message box at the bottom of the chat. Send or clear any draft or attachment, then start again.
 
-iPhone and Android versions are in private testing and are not released.
+## Android Reader 0.3.35 (Samsung Galaxy)
 
-## Permissions and where your words go
+The phone version is a small Android app called **Black Bubble Reader**. It works with the official ChatGPT app. You talk, it puts your words in the empty message box and presses Send, and when the reply is finished it presses ChatGPT's own **Read aloud** button. It uses Android's accessibility access to do that, so please read **Access and privacy** in [android/README.md](android/README.md) before you install it.
+
+**What has been tried.** One phone: a Samsung Galaxy S26 Ultra on One UI 9, in English. On the day of release, build 0.3.35 was installed on that phone from nothing and made two short calls, each one spoken question with the reply read aloud, in a chat that already had history. Later the same day it held one back-and-forth of about ten turns, with a switch from the small bubble to the full screen partway through. That is everything this build has done so far. Nothing has been tried on other phones, other makers' versions of Android, or other languages.
+
+**Getting it.** Download `Black-Bubble-Reader-0.3.35.apk` from the [Releases page](https://github.com/sinxsarah/black-bubble/releases) on your phone. The source is in the [`android`](android) folder, and `android/README.md` explains how to rebuild the same file yourself.
+
+| | SHA-256 |
+| --- | --- |
+| `Black-Bubble-Reader-0.3.35.apk` | `fc7040a6f6f8f1b4723f0a9ab203c03ca198e7a372b49f6a2841e42f573adb6b` |
+| Signing certificate | `99abdbd457102a52764224086c3fa569673bc5c89e6e0e93ecc4904844278c18` |
+
+### Installing on a Samsung
+
+These are the screens our own phone showed, in order. Another phone may word them differently.
+
+1. Open **My Files**, then **Downloads**, and tap `Black-Bubble-Reader-0.3.35.apk`. Tap **Install**. If the phone says My Files or your browser is not allowed to install apps, allow it.
+2. Google Play Protect may say **App scan recommended**, because it has never seen this app. You can tap **Scan app**. On our phone we tapped **More details**, then **Install without scanning**, and confirmed with the phone's PIN.
+3. Tap **Open**. Read the note called **Before your first call**, then tap **I understand**.
+4. Open **Settings**, then **Accessibility**, then **Installed apps** at the bottom of that page. Black Bubble Reader is there, greyed out. Tap it anyway. The phone says **App was denied access**. Tap **Close**. Samsung does this to any app that did not come from a store.
+5. Open **Settings**, then **Apps**, then **Black Bubble Reader**. Tap the three dots at the top right and choose **Allow restricted settings**. Confirm with your PIN or fingerprint. The phone says **Restricted settings allowed**.
+6. Go back to **Settings**, **Accessibility**, **Installed apps**, **Black Bubble Reader**. It is no longer grey. Turn on the switch (on our phone it is labelled **Black Bubble Reader shortcut**) and tap **Allow**. A small purple button appears at the edge of the screen. That is Android's own shortcut button for the Reader, and you can leave it alone.
+7. Open **Black Bubble Reader** and tap **start a call**. Allow the microphone (**While using the app**). Then open the ChatGPT app, in any conversation, with the message box empty. Wait for the short tone and talk.
+
+It sends when you have been quiet for two seconds, and it reads the answer out loud. Tap **end call** to finish. Touching the dark call screen anywhere else also ends the call. Open Black Bubble Reader afterwards to see why a call stopped.
+
+### Known rough edges in 0.3.35
+
+- The app has no icon yet. It appears as **Black Bubble Reader** with a blank or default icon.
+- If you tap **I understand** before turning the accessibility switch on, the front page does not remind you that it is still off. Follow the order above.
+- It recognises ChatGPT's English button names only.
+- If you installed an earlier test build called plain **Black Bubble**, that is a different, older app. Uninstall it.
+
+To remove the Reader, turn its switch off in Accessibility and uninstall it like any other app.
+
+OpenAI did not approve this app and has granted us no exception. Their terms have a line about automated tools, quoted in `android/README.md`. Whether you use it with your account is your decision.
+
+The iPhone version is not released.
+
+## Chrome: permissions and where your words go
 
 | Permission or destination | What it does |
 | --- | --- |
@@ -47,6 +85,7 @@ OpenAI’s terms prohibit “Automatically or programmatically extract data or O
 ## Read the code or report a problem
 
 - For Chrome, start with the [permissions](chrome/manifest.json), the [code that reads and sends on the page](chrome/bubble.js), and the [two provider requests](chrome/background.js).
-- To report a problem, email **hello@sinandsarah.com** with the build number, the browser you used and the words shown under **Paused**. Please leave out chat text and provider keys.
+- For the Android Reader, start with the [permissions](android/AndroidManifest.xml), the [list of what it may press](android/src/app/blackbubble/reader/Target.java), and the [code that reads the screen during a call](android/src/app/blackbubble/reader/Reader.java).
+- To report a problem, email **hello@sinandsarah.com** with the build number, the browser you used and the words shown under **Paused**. Please leave out chat text and provider keys. For the phone, send the build number, the phone model, and the reason Black Bubble Reader shows when you open it after a call stops.
 
-The project code carries the [MIT licence](LICENSE). The bundled font has its own [licence notice](THIRD_PARTY.md).
+The project code carries the [MIT licence](LICENSE). The bundled fonts have their own [licence notices](THIRD_PARTY.md).

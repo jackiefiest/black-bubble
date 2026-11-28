@@ -1,0 +1,6 @@
+<resources>
+    <style name="ReaderTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#a78bfa</item>
+        <item name="android:colorControlHighlight">#557c3aed</item>
+    </style>
+</resources>
