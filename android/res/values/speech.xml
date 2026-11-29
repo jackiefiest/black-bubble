@@ -1,0 +1,139 @@
+<resources>
+    <!-- English and Filipino display copy. Keep the published resource locale list for dictation. -->
+    <string-array name="speech_none">
+        <item>This phone has no speech recognition service available.</item>
+        <item>Walang magagamit na serbisyo sa pagkilala ng pananalita sa teleponong ito.</item>
+    </string-array>
+    <string-array name="speech_unknown">
+        <item>Reader couldn’t check which speech services are available.</item>
+        <item>Hindi matukoy ng Reader kung anong mga serbisyo sa pagkilala ng pananalita ang magagamit.</item>
+    </string-array>
+    <string-array name="speech_keep">
+        <item>Keep it private</item>
+        <item>Panatilihing pribado</item>
+    </string-array>
+    <string-array name="speech_call">
+        <item>Using phone speech service · Voice may go online</item>
+        <item>Gamit ang speech service ng telepono · Maaaring ipadala sa internet ang boses mo</item>
+    </string-array>
+    <string-array name="speech_audio">
+        <item>Android reported a problem recording audio.</item>
+        <item>Nag-ulat ang Android ng problema sa pagrekord ng tunog.</item>
+    </string-array>
+    <string-array name="speech_busy">
+        <item>The speech service is busy. Try again later.</item>
+        <item>Abala ang serbisyo sa pagkilala ng pananalita. Subukan ulit mamaya.</item>
+    </string-array>
+    <string-array name="speech_timeout">
+        <item>The speech service stopped responding.</item>
+        <item>Hindi na tumutugon ang serbisyo sa pagkilala ng pananalita.</item>
+    </string-array>
+    <string-array name="speech_network">
+        <item>The speech service reported a network problem.</item>
+        <item>Nag-ulat ang serbisyo ng problema sa koneksiyon.</item>
+    </string-array>
+    <string-array name="speech_network_timeout">
+        <item>The speech service’s network request timed out.</item>
+        <item>Naubos ang oras ng serbisyo sa paghihintay ng tugon sa network.</item>
+    </string-array>
+    <string-array name="speech_server">
+        <item>The speech service reported a server error.</item>
+        <item>Nag-ulat ang serbisyo ng problema sa server.</item>
+    </string-array>
+    <string-array name="speech_disconnected">
+        <item>The speech service disconnected.</item>
+        <item>Naputol ang koneksiyon sa serbisyo.</item>
+    </string-array>
+    <string-array name="speech_limit">
+        <item>The speech service received too many requests. Try again later.</item>
+        <item>Nakatanggap ang serbisyo ng napakaraming kahilingan. Subukan ulit mamaya.</item>
+    </string-array>
+    <string-array name="speech_permission">
+        <item>The speech service lacks a permission it needs. Check its microphone permission in Android Settings.</item>
+        <item>May kulang na pahintulot ang speech service. Suriin ang pahintulot nito sa mikropono sa Android Settings.</item>
+    </string-array>
+    <string-array name="speech_record_permission">
+        <item>Open Reader and tap start a call to allow microphone access.</item>
+        <item>Buksan ang Reader at i-tap ang start a call para payagan ang paggamit ng mikropono.</item>
+    </string-array>
+    <string-array name="speech_failed">
+        <item>Speech recognition couldn’t continue.</item>
+        <item>Hindi maipagpatuloy ang pagkilala ng pananalita.</item>
+    </string-array>
+    <string-array name="speech_call_start">
+        <item>Reader couldn’t start the call.</item>
+        <item>Hindi masimulan ng Reader ang tawag.</item>
+    </string-array>
+    <string-array name="speech_call_stopped">
+        <item>Android stopped the call service.</item>
+        <item>Itinigil ng Android ang serbisyo para sa tawag.</item>
+    </string-array>
+    <string-array name="speech_setup">
+        <item>Reader couldn’t finish setting up the call.</item>
+        <item>Hindi natapos ng Reader ang paghahanda ng tawag.</item>
+    </string-array>
+    <string-array name="speech_phone_missing">
+        <item>Speech data for %1$s isn’t available yet. Check your phone’s speech language settings and try again.</item>
+        <item>Hindi pa magagamit ang speech data para sa %1$s. Suriin ang mga setting ng wika para sa pananalita sa telepono mo at subukan ulit.</item>
+    </string-array>
+    <string-array name="speech_phone_unsupported">
+        <item>This speech service doesn’t support %1$s. Check your phone’s speech language settings and try again.</item>
+        <item>Hindi sinusuportahan ng serbisyong ito ang %1$s. Suriin ang mga setting ng wika para sa pananalita sa telepono mo at subukan ulit.</item>
+    </string-array>
+    <string-array name="speech_no_model">
+        <item>Private speech is unavailable for %1$s.</item>
+        <item>Hindi magagamit ang pribadong pagkilala ng pananalita sa %1$s.</item>
+    </string-array>
+    <string-array name="speech_offer">
+        <item>Use your phone’s speech service for this call?\n\nIt’s separate from Black Bubble. It may send your voice over the internet to its provider. The provider may keep the audio under its own rules.\n\n“Keep it private” ends the call. If you use the service, end the call to stop it. Reader will ask again on any call that needs this service.</item>
+        <item>Gamitin ang speech service ng telepono mo para sa tawag na ito?\n\nHiwalay ito sa Black Bubble. Maaaring ipadala nito ang boses mo sa internet sa nagbibigay ng serbisyo. Maaari nilang itago ang rekording ayon sa sarili nilang patakaran.\n\nTatapusin ng “Panatilihing pribado” ang tawag. Kung gagamitin mo ang serbisyo, tapusin ang tawag para ihinto ito. Magtatanong ulit ang Reader sa bawat tawag na nangangailangan ng serbisyong ito.</item>
+    </string-array>
+    <string-array name="speech_no_private">
+        <item>Private speech is unavailable on this phone.</item>
+        <item>Hindi magagamit ang pribadong pagkilala ng pananalita sa teleponong ito.</item>
+    </string-array>
+    <string-array name="speech_pack">
+        <item>Private speech data for %1$s is unavailable. You may be able to download this language in your phone’s speech settings and keep speech private.</item>
+        <item>Hindi magamit ang data para sa pribadong pagkilala ng pananalita sa %1$s. Baka puwede mong i-download ang wikang ito sa mga setting ng telepono para sa pagsasalita at manatiling pribado ang boses mo.</item>
+    </string-array>
+    <string-array name="speech_stop_hint">
+        <item>Call ended. See Reader.</item>
+        <item>Tapos ang tawag. Tingnan ang Reader.</item>
+    </string-array>
+    <string-array name="speech_draft_hint">
+        <item>Call ended. Draft in message box, unsent.</item>
+        <item>Tapos ang tawag. Sa kahon, di naipadala.</item>
+    </string-array>
+    <string-array name="speech_left_hint">
+        <item>Call ended. Chat left or phone locked.</item>
+        <item>Tapos ang tawag. Umalis o naka-lock.</item>
+    </string-array>
+    <string-array name="stop_turn">
+        <item>turn</item>
+        <item>palitan</item>
+    </string-array>
+    <string-array name="stop_resizing">
+        <item>A size change was in progress.</item>
+        <item>Binabago ang laki ng bubble.</item>
+    </string-array>
+    <string-array name="stop_no_resize">
+        <item>No size change was in progress.</item>
+        <item>Walang pagbabago sa laki ng bubble.</item>
+    </string-array>
+    <string-array name="stop_draft">
+        <item>your words are in the message box, unsent</item>
+        <item>nasa kahon ng mensahe ang mga salita mo at hindi pa naipapadala</item>
+    </string-array>
+    <string-array name="speech_use">
+        <item>Use it for this call</item>
+        <item>Gamitin para sa tawag na ito</item>
+    </string-array>
+    <string-array name="speech_changed">
+        <item>The phone’s language changed. Start a new call.</item>
+        <item>Nagbago ang wika ng telepono. Magsimula ng bagong tawag.</item>
+    </string-array>
+    <string-array name="speech_privacy">
+        <item>Black Bubble skips message bodies, keeps no recordings and has no internet permission. Each call starts with private speech. If private speech is unavailable, Reader asks before using the phone’s speech service for that call. That service may send your voice over the internet. Reader forgets your answer when the call ends.</item>
+        <item>Nilalaktawan ng Black Bubble ang nilalaman ng mga mensahe. Wala itong itinatagong recording at wala itong pahintulot na gumamit ng internet. Nagsisimula ang bawat tawag sa pribadong pagkilala ng pananalita. Kung hindi ito magagamit, magtatanong muna ang Reader bago gamitin ang speech service ng telepono para sa tawag na iyon. Maaaring ipadala ng serbisyong iyon ang boses mo sa internet. Kinakalimutan ng Reader ang sagot mo kapag natapos ang tawag.</item>
+    </string-array>
+</resources>

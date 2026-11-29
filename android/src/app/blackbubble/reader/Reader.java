@@ -94,7 +94,7 @@ public final class Reader extends AccessibilityService {
         } catch (NativeScreen.StaleTree e) {
             shortcutRefused(NativeCall.BOX);
         } catch (RuntimeException e) {
-            shortcutRefused(NativeCall.MIC);
+            shortcutRefused(SpeechText.get(this,R.array.speech_call_start));
         }
     }
     private void shortcutRefused(String reason){
@@ -104,14 +104,20 @@ public final class Reader extends AccessibilityService {
     SharedPreferences prefs(){return getSharedPreferences("controls",MODE_PRIVATE);}
     boolean active(){return nativeCall!=null;}
     private final BroadcastReceiver screenOff=new BroadcastReceiver(){
-        @Override public void onReceive(Context context,Intent intent){end(NativeCall.LEFT);}
+        @Override public void onReceive(Context context,Intent intent){
+            if(Intent.ACTION_LOCALE_CHANGED.equals(intent.getAction())){
+                if(speech!=null)speech.languageChanged();
+            }else end(NativeCall.LEFT);
+        }
     };
     @Override protected void onServiceConnected(){
         current=this;
         setCacheEnabled(false);
         events(false);
         getAccessibilityButtonController().registerAccessibilityButtonCallback(shortcut);
-        registerReceiver(screenOff,new IntentFilter(Intent.ACTION_SCREEN_OFF),Context.RECEIVER_NOT_EXPORTED);
+        IntentFilter filter=new IntentFilter(Intent.ACTION_SCREEN_OFF);
+        filter.addAction(Intent.ACTION_LOCALE_CHANGED);
+        registerReceiver(screenOff,filter,Context.RECEIVER_NOT_EXPORTED);
     }
     private void events(boolean on){
         AccessibilityServiceInfo info=getServiceInfo();if(info==null)return;
@@ -209,7 +215,7 @@ public final class Reader extends AccessibilityService {
         boolean wasCollecting=nativeCall.collecting();
         try{
             int expected=window>=0?window:shortcutWindow;
-            if(expected<0 || checkFocus(expected))nativeCall.tick(candidate);
+            if((expected<0 || checkFocus(expected)) && (speech==null || !speech.asking()))nativeCall.tick(candidate);
         }
         catch(WindowReplaced e){end(NativeCall.LEFT);}
         catch(NativeScreen.StaleTree e){
@@ -226,6 +232,7 @@ public final class Reader extends AccessibilityService {
         }
         if(active())clock.postDelayed(tick,nativeCall.nextPollDelay(wasCollecting));
     }
+    void resumeAfterChoice(){refresh();nativeCall.resumeAfterChoice();}
     void nativeMicrophoneReady(){if(active())nativeCall.ready();}
     void micOpen(){
         if(!active() || !nativeCall.listening())return;
@@ -267,7 +274,11 @@ public final class Reader extends AccessibilityService {
     private boolean ordinary(){return !awaitingChat && prompt==null;}
 
     private void buildOverlay(){
-        overlay=new FrameLayout(this);
+        overlay=new FrameLayout(this){
+            @Override public boolean dispatchTouchEvent(MotionEvent event){
+                return (speech!=null && speech.asking()) || super.dispatchTouchEvent(event);
+            }
+        };
         overlay.setMotionEventSplittingEnabled(false);
         panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
@@ -408,13 +419,15 @@ public final class Reader extends AccessibilityService {
             label.setVisibility(awaitingChat?View.GONE:View.VISIBLE);
             label.setText(awaitingChat?"":hearing?"listening":reading?"speaking":"thinking");
         }
-        if(detail!=null){detail.setText(awaitingChat?"go to your ChatGPT":"");detail.setVisibility(awaitingChat?View.VISIBLE:View.GONE);}
+        if(detail!=null){
+            String text=awaitingChat?"go to your ChatGPT":speech!=null && speech.usingPhone()?SpeechText.get(this,R.array.speech_call):"";
+            detail.setText(text);detail.setVisibility(text.isEmpty()?View.GONE:View.VISIBLE);
+        }
         if(bubble!=null)bubble.setState(hearing?BubbleView.State.HEARING:reading?BubbleView.State.READING:BubbleView.State.WAITING);
     }
     // Android text toasts have two lines. Keep the full reason and any draft detail in Home.
     private String toastReason(String reason,boolean draftSaved){
         if(NativeCall.WAIT_OVER.equals(reason))return "Time ran out waiting for your chat.";
-        if(NativeCall.MIC.equals(reason))return draftSaved?"Mic unavailable. Draft unsent.":"On-device microphone unavailable.";
         if(NativeCall.BOX.equals(reason))return "No empty message box found.";
         if(NativeCall.SEND.equals(reason))return "Could not send your words.";
         if(NativeCall.REPLY.equals(reason))return "No new Read aloud button.";
@@ -438,21 +451,26 @@ public final class Reader extends AccessibilityService {
         NativeCall ending=nativeCall;
         boolean draftSaved=false;
         boolean explicitEnd=ENDED.equals(reason) || NOTIFICATION.equals(reason);
-        String resizeNote=sizeHeld || sizeLayoutPending?"A size change was in progress.":"No size change was in progress.";
+        boolean speechNote=savingSpeechStop || reason.equals(SpeechText.get(this,R.array.speech_call_start))
+                || reason.equals(SpeechText.get(this,R.array.speech_call_stopped)) || reason.equals(SpeechText.get(this,R.array.speech_setup));
+        boolean localized=speechNote && !NativeCall.LEFT.equals(reason);
+        String resizeNote=SpeechText.stopPart(this,sizeHeld || sizeLayoutPending?R.array.stop_resizing:R.array.stop_no_resize,localized);
         if(explicitEnd || savingSpeechStop || swallowedTouch) {
             try {
                 draftSaved=ending.leaveDraft(id);
             } catch(RuntimeException ignored){ /* An unverified box stays untouched. */ }
         }
-        last=reason+" "+resizeNote+" · turn "+turn+(draftSaved?" Your words are in the message box, unsent.":"");
+        String draftNote=draftSaved?SpeechText.stopPart(this,R.array.stop_draft,localized):"";
+        last=reason+" "+resizeNote+" · "+SpeechText.stopPart(this,R.array.stop_turn,localized)+" "+turn+(draftSaved?" · "+draftNote:"");
         clock.removeCallbacksAndMessages(null);stopCue.run();
+        String speechLine=speech==null?"":speech.diagnostic(readyFromBubble,readyFromAttached)+"\n";
         DeviceSpeech old=speech;speech=null;if(old!=null)old.close();
         if(panel!=null){getSystemService(WindowManager.class).removeViewImmediate(overlay);overlay=null;panel=null;label=null;bubble=null;}
         controls=center=null;notice=null;sizeButton=null;prompt=null;
         manualPrompt=manualInputReady=sizeHeld=sizeLayoutPending=false;
         if(microphone!=null){microphone.stopSelf();microphone=null;}
         resetDescription(last);
-        stopLine=reason+" "+resizeNote+(draftSaved?"\nyour words are in the message box, unsent":"");
+        stopLine=reason+" "+resizeNote+(draftSaved?"\n"+draftNote:"");
         try {
             AccessibilityWindowInfo w=front(id);
             if(w!=null && Target.installed(this)){
@@ -474,12 +492,14 @@ public final class Reader extends AccessibilityService {
                 +"\nNo screen details available. The focused ChatGPT window could not be safely described.";
         }
         int header=listing.indexOf('\n')+1;
-        listing=listing.substring(0,header)+"Call stopped: "+lastMode+" · "+last+"\nFirst listen: fromFirstOverlayMs="+readyFromBubble+" fromCallBubbleMs="+readyFromAttached+"\n"+ending.replyEvidence()+listing.substring(header);
+        listing=listing.substring(0,header)+"Call stopped: "+lastMode+" · "+last+"\nFirst listen: fromFirstOverlayMs="+readyFromBubble+" fromCallBubbleMs="+readyFromAttached+"\n"+speechLine+ending.replyEvidence()+listing.substring(header);
         verifiedListing=listing;
         ending.forget();
         events(false);nativeCall=null;window=candidate=shortcutWindow=-1;
         awaitingChat=false;detail=null;
-        String toast=toastReason(reason,draftSaved)+"\nOpen Black Bubble for the stop note.";
+        int hint=draftSaved?R.array.speech_draft_hint:NativeCall.LEFT.equals(reason)?R.array.speech_left_hint:R.array.speech_stop_hint;
+        String toast=speechNote?SpeechText.get(this,hint)
+                :toastReason(reason,draftSaved)+"\nOpen Black Bubble for the stop note.";
         Toast.makeText(this,toast,Toast.LENGTH_LONG).show();
     }
     private static final String INTERRUPTED="Android interrupted the Reader accessibility service.";

@@ -18,7 +18,7 @@ public final class MicrophoneCall extends Service {
             .setContentTitle("Black Bubble call").setContentText("Tap to end the call").setContentIntent(stop).setOngoing(true).build();
         try { startForeground(1,n,ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE); }
         catch(RuntimeException e){
-            if(requested)r.end(NativeCall.MIC);
+            if(requested)r.end(SpeechText.get(this,R.array.speech_call_start));
             else if(end && r!=null && r.active())r.end(Reader.NOTIFICATION);
             stopSelfResult(id);
             return START_NOT_STICKY;
@@ -31,7 +31,7 @@ public final class MicrophoneCall extends Service {
         return START_NOT_STICKY;
     }
     @Override public void onDestroy() {
-        if(Reader.current!=null && Reader.current.microphone==this) Reader.current.end(NativeCall.MIC);
+        if(Reader.current!=null && Reader.current.microphone==this) Reader.current.end(SpeechText.get(this,R.array.speech_call_stopped));
         super.onDestroy();
     }
     @Override public IBinder onBind(Intent intent){return null;}

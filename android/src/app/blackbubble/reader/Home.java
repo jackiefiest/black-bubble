@@ -71,7 +71,7 @@ public final class Home extends Activity {
         TextView title=Whisper.text(this,"Before your first call",24,false);
         title.setPadding(0,dp(14),0,dp(12));page.addView(title);
         ScrollView scroll=new ScrollView(this);
-        TextView text=Whisper.text(this,getString(R.string.permission_text)+"\n\n"+getString(R.string.terms_text),16,false);
+        TextView text=Whisper.text(this,getString(R.string.permission_text,SpeechText.get(this,R.array.speech_privacy))+"\n\n"+getString(R.string.terms_text),16,false);
         text.setGravity(android.view.Gravity.START);
         text.setPadding(dp(4),0,dp(4),dp(12));scroll.addView(text);
         page.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
@@ -107,7 +107,7 @@ public final class Home extends Activity {
         center.addView(orb,new LinearLayout.LayoutParams(-1,Math.min((int)(width*.54f),height/3)));
         boolean running=Reader.current!=null && Reader.current.active();
         center.addView(Whisper.button(this,running?"end call":"start a call",true,()->{
-            if(Reader.current!=null && Reader.current.active()){Reader.current.end(Reader.ENDED);render();}
+            if(running){if(Reader.current!=null)Reader.current.end(Reader.ENDED);render();}
             else startCall();
         }),new LinearLayout.LayoutParams(-2,-2));
         TextView steps=Whisper.text(this,"tap start\nthen go to your ChatGPT",25,true);
@@ -129,7 +129,7 @@ public final class Home extends Activity {
     private void settings(){
         LinearLayout options=new LinearLayout(this);options.setOrientation(LinearLayout.VERTICAL);
         options.setPadding(dp(20),dp(12),dp(20),dp(12));
-        TextView note=new TextView(this);note.setText(getString(R.string.permission_text)+"\n\n"+getString(R.string.terms_text));
+        TextView note=new TextView(this);note.setText(getString(R.string.permission_text,SpeechText.get(this,R.array.speech_privacy))+"\n\n"+getString(R.string.terms_text));
         options.addView(note);
         TextView heading=new TextView(this);heading.setText("Send after this much quiet");options.addView(heading);
         pauseControl(options);
@@ -163,9 +163,10 @@ public final class Home extends Activity {
             .setPositiveButton("done",null).show();
     }
     private void startCall(){
+        if(isFinishing() || (Reader.current!=null && Reader.current.active()))return;
         if(Reader.current==null){
             android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(this).setTitle("Turn on Black Bubble Reader")
-                .setMessage("Go to Settings → Accessibility → Installed apps → Black Bubble Reader. Turn it on, then come back and tap start.\n\n"+getString(R.string.permission_text)+"\n\n"+getString(R.string.terms_text))
+                .setMessage("Go to Settings → Accessibility → Installed apps → Black Bubble Reader. Turn it on, then come back and tap start.\n\n"+getString(R.string.permission_text,SpeechText.get(this,R.array.speech_privacy))+"\n\n"+getString(R.string.terms_text))
                 .setNegativeButton("done",null)
                 .setPositiveButton("open Accessibility settings",(d,which)->openAccessibilitySettings()).show();
             dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
@@ -182,6 +183,6 @@ public final class Home extends Activity {
             Reader.current.arm(true);
             startForegroundService(Reader.current.microphoneIntent());
             finish();
-        }catch(RuntimeException e){Reader.current.end(NativeCall.MIC);render();}
+        }catch(RuntimeException e){Reader.current.end(SpeechText.get(this,R.array.speech_call_start));render();}
     }
 }

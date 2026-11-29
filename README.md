@@ -23,26 +23,30 @@ To install, click the green **Code** button on this page and choose **Download Z
 
 If the bubble says **Paused** before you have spoken, look in the message box at the bottom of the chat. Send or clear any draft or attachment, then start again.
 
-## Android Reader 0.3.35 (Samsung Galaxy)
+## Android Reader 0.3.36 (Samsung Galaxy)
 
 The phone version is a small Android app called **Black Bubble Reader**. It works with the official ChatGPT app. You talk, it puts your words in the empty message box and presses Send, and when the reply is finished it presses ChatGPT's own **Read aloud** button. It uses Android's accessibility access to do that, so please read **Access and privacy** in [android/README.md](android/README.md) before you install it.
 
 **What it needs.** Android 13 or newer. On Android 12 or older the phone refuses the file with “There was a problem parsing the package.” That message means the phone is too old for this build. It does not mean your download is damaged. We are looking at whether an Android 12 build is possible.
 
-**What has been tried.** One phone: a Samsung Galaxy S26 Ultra on One UI 9, in English. On the day of release, build 0.3.35 was installed on that phone from nothing and made two short calls, each one spoken question with the reply read aloud, in a chat that already had history. Later the same day it held one back-and-forth of about ten turns, with a switch from the small bubble to the full screen partway through. That is everything this build has done so far. Nothing has been tried on other phones, other makers' versions of Android, or other languages.
+**New in 0.3.36.** The app used to blame the microphone for every speech failure. It now says what went wrong. Every call still starts with private, on-device speech. If your phone cannot do that for its language, the app stops and asks whether to use the phone's own speech service for that one call, and tells you that service may send your voice over the internet. It asks on every call and remembers nothing. If you say no, the call ends and nothing leaves the phone. If you already have 0.3.35, tap the new file and choose **Update**.
 
-**Getting it.** Download `Black-Bubble-Reader-0.3.35.apk` from the [Releases page](https://github.com/sinxsarah/black-bubble/releases) on your phone. The source is in the [`android`](android) folder, and `android/README.md` explains how to rebuild the same file yourself.
+**If it says private speech is unavailable for your language.** Check your phone's language and region together. One tester's phone was set to English with the region set to Finland, and private speech had nothing for that pair; changing the region fixed it. You may also be able to download your language in the phone's speech settings.
+
+**What has been tried.** One phone: a Samsung Galaxy S26 Ultra on One UI 9, in English. Build 0.3.35 was installed on that phone from nothing and held calls of up to about ten turns. On the day 0.3.36 was released it was installed over 0.3.35 on that same phone and made one call, which worked as it did before. The new question did not appear there. **The new question has only been run on an emulator. No phone that needs it has shown it yet.** If you see it, please write to hello@sinandsarah.com and tell us what happened. Nothing has been tried by us on other phones, other makers' versions of Android, or other languages.
+
+**Getting it.** Download `Black-Bubble-Reader-0.3.36.apk` from the [Releases page](https://github.com/sinxsarah/black-bubble/releases) on your phone. The source is in the [`android`](android) folder, and `android/README.md` explains how to rebuild the same file yourself.
 
 | | SHA-256 |
 | --- | --- |
-| `Black-Bubble-Reader-0.3.35.apk` | `fc7040a6f6f8f1b4723f0a9ab203c03ca198e7a372b49f6a2841e42f573adb6b` |
+| `Black-Bubble-Reader-0.3.36.apk` | `11925a7f50d9de5491a1988fff329ebf95069a1e612d9be9be5e0ce0c4037aa1` |
 | Signing certificate | `99abdbd457102a52764224086c3fa569673bc5c89e6e0e93ecc4904844278c18` |
 
 ### Installing on a Samsung
 
 These are the screens our own phone showed, in order. Another phone may word them differently.
 
-1. Open **My Files**, then **Downloads**, and tap `Black-Bubble-Reader-0.3.35.apk`. Tap **Install**. If the phone says My Files or your browser is not allowed to install apps, allow it.
+1. Open **My Files**, then **Downloads**, and tap `Black-Bubble-Reader-0.3.36.apk`. Tap **Install**. If the phone says My Files or your browser is not allowed to install apps, allow it.
 2. Google Play Protect may say **App scan recommended**, because it has never seen this app. You can tap **Scan app**. On our phone we tapped **More details**, then **Install without scanning**, and confirmed with the phone's PIN.
 3. Tap **Open**. Read the note called **Before your first call**, then tap **I understand**.
 4. Open **Settings**, then **Accessibility**, then **Installed apps** at the bottom of that page. Black Bubble Reader is there, greyed out. Tap it anyway. The phone says **App was denied access**. Tap **Close**. Samsung does this to any app that did not come from a store.
@@ -52,11 +56,12 @@ These are the screens our own phone showed, in order. Another phone may word the
 
 It sends when you have been quiet for two seconds, and it reads the answer out loud. Tap **end call** to finish. Touching the dark call screen anywhere else also ends the call. Open Black Bubble Reader afterwards to see why a call stopped.
 
-### Known rough edges in 0.3.35
+### Known rough edges in 0.3.36
 
 - The app has no icon yet. It appears as **Black Bubble Reader** with a blank or default icon.
 - If you tap **I understand** before turning the accessibility switch on, the front page does not remind you that it is still off. Follow the order above.
 - It recognises ChatGPT's English button names only.
+- The question about the phone's speech service is written in English and Filipino. A phone set to any other language shows both.
 - If you installed an earlier test build called plain **Black Bubble**, that is a different, older app. Uninstall it.
 
 To remove the Reader, turn its switch off in Accessibility and uninstall it like any other app.

@@ -10,7 +10,6 @@ final class NativeCall {
         SEND="I could not press Send on your dictated message.",
         REPLY="No new reply with Read aloud showed up.",
         PLAYER="The voice never finished or I could not close its player.",
-        MIC="I could not put your words in the message box. The on-device microphone is unavailable.",
         LEFT="ChatGPT left the foreground or the phone locked.";
     static final String MANUAL="Tap Read aloud on the reply you want.",
         UNREAD="Three replies went unread in a row. The call ended.",
@@ -101,7 +100,7 @@ final class NativeCall {
     String failure(){
         switch(step){
             case OPEN:return fromHome?WAIT_OVER:BOX;
-            case SETUP:return MIC;
+            case SETUP:return SpeechText.get(reader,R.array.speech_setup);
             case DRAFT:return SEND;
             case REPLY:return REPLY;
             case HANDOFF:return MANUAL;
@@ -127,6 +126,10 @@ final class NativeCall {
     boolean collecting(){return step==Step.LISTEN || step==Step.RETRY;}
     boolean listening(){return step==Step.LISTEN;}
     void ready(){speechPrepared=true;}
+    void resumeAfterChoice(){
+        if(step==Step.SETUP){until=now()+15_000;ready();}
+        else micRetry(0);
+    }
     long nextPollDelay(boolean wasCollecting){
         if(wasCollecting && step==Step.DRAFT)return 0;
         long remaining=sendAfter-now();
