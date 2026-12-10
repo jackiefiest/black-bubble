@@ -22,7 +22,7 @@ final class NativeCall {
     private boolean sentPreviously,observedSameList,observedLast,observedReply;
     private AccessibilityNodeInfo messageList;
     private AccessibilityNodeInfo outgoing,replyRow;
-    private String searchGate="notStarted";
+    private String searchGate="notStarted", diagnosticStage="Waiting for generation";
     private long searchAfter,idleSince,idleDeadline;
     private int unreadRun;
     private boolean freshBaselineRequired;
@@ -55,7 +55,7 @@ final class NativeCall {
                 " chainConflict="+chainConflict+" conflictReason="+conflictReason+" candidateProof="+candidateProof+" readProof="+readProof+"\n"+
                 (lastEndPairTurn>0?"Ruling 4: read with end-pair proof 8 on turn "+lastEndPairTurn+".\n":"");
         if((step!=Step.REPLY && step!=Step.HANDOFF) || !checkedReply)return ownership;
-        return "Last idle reply check: rowsBefore="+rowsBefore+" atEndBefore="+atEndBefore+" rowsNow="+observedRows+
+        return "Last idle reply check: rowsBefore="+rowsBefore+" atEndBefore="+atEndBefore+" rowsNow="+observedRows+" diagnosticStage="+diagnosticStage+
                 " generationSeen="+sawGeneration+" steps="+scrolls+" atEnd="+observedEnd+
                 " unseenToolbar="+observedToolbar+" candidateRowIndex="+observedIndex+
                 " previousTailPresent="+(boundary!=null)+" rangeStart="+observedRangeStart+
@@ -253,13 +253,14 @@ final class NativeCall {
     private boolean replyIdle(NativeScreen s){
         observeSize(s);
         observeRows(s);
-        if(s.streaming()){
+        if(s.streaming()){     diagnosticStage="Generation detected";     sawGeneration=true;
             sawGeneration=true;
             until=now()+REPLY_LIMIT;
             candidate=null;searchAfter=idleSince=0;
             return false;
         }
         if(!s.finishedGenerating()){candidate=null;searchAfter=idleSince=0;return false;}
+        diagnosticStage="Generation finished";
         if(idleSince==0){idleSince=now();idleDeadline=idleSince+IDLE_HANDOFF;}
         return true;
     }
