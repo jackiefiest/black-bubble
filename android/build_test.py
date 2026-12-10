@@ -1,4 +1,4 @@
-"""Build a separately-installable Black Bubble Reader test APK from this fork."""
+"""Build a separately-installable Black Bubble Reader test APK from this fork.\nGitHub Actions trigger marker: 2026-12-10.\n"""
 from pathlib import Path
 import hashlib
 import os
