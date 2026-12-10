@@ -1,0 +1,55 @@
+name: Build Black Bubble Test APK
+
+on:
+  push:
+    branches:
+      - patch-1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out patch branch
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android 35 tools
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Create temporary test signing key
+        run: |
+          keytool -genkeypair -noprompt \
+            -keystore /tmp/blackbubble-test.p12 \
+            -storetype PKCS12 \
+            -storepass blackbubble-test \
+            -keypass blackbubble-test \
+            -alias blackbubble-test \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 3650 \
+            -dname "CN=Black Bubble Test, OU=Local Test, O=Jackie Fiest, L=El Paso, ST=Texas, C=US"
+
+      - name: Build and sign test APK
+        env:
+          TEST_KEYSTORE: /tmp/blackbubble-test.p12
+        run: python3 android/build_test.py
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Black-Bubble-Reader-Test
+          path: android/Black-Bubble-Reader-Test.apk
+          if-no-files-found: error
